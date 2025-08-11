@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SmartServe Chatbot</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; display: flex; justify-content: center; padding: 20px; }
+        #chatbox { width: 400px; background: white; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.2); display: flex; flex-direction: column; }
+        #messages { flex: 1; padding: 15px; overflow-y: auto; height: 400px; }
+        .message { margin: 8px 0; padding: 10px; border-radius: 8px; max-width: 80%; }
+        .bot { background: #e0e0e0; align-self: flex-start; }
+        .user { background: #007bff; color: white; align-self: flex-end; }
+        #buttons { padding: 10px; border-top: 1px solid #ddd; display: flex; flex-wrap: wrap; gap: 10px; }
+        button { flex: 1 1 45%; padding: 8px; border: none; background: #007bff; color: white; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        img { max-width: 100%; border-radius: 8px; margin: 5px 0; }
+    </style>
+</head>
+<body>
+    <div id="chatbox">
+        <div id="messages"></div>
+        <div id="buttons"></div>
+    </div>
+
+    <script>
+        const flows = {
+            start: {
+                bot: "Hi Visitor! I am happy to see you here today! 🚀 Holidays are coming and we have prepared excellent deals for you! 🤖 Where would you like me to take you?",
+                buttons: ["Holiday Deals", "Best Sellers", "All Products", "FAQ", "Send Message"]
+            },
+            "Holiday Deals": {
+                bot: `
+                <img src="https://images.unsplash.com/photo-1600185365491-1e87b3a5d8b2?auto=format&fit=crop&w=300&q=80" alt="Deal 1 Gift Box" />
+                <br>Deal #1<br>
+                <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=300&q=80" alt="Deal 2 Gift Box" />
+                <br>Deal #2<br>
+                <img src="https://images.unsplash.com/photo-1543332164-2f7b0ee0d71d?auto=format&fit=crop&w=300&q=80" alt="Deal 3 Gift Box" />
+                <br>Deal #3<br>Would you like to see more products?`,
+                buttons: ["Holiday Deals", "Best Sellers", "All Products", "Go to Summary"]
+            },
+            "Best Sellers": {
+                bot: `
+                <img src="https://images.unsplash.com/photo-1486915309851-b0cc1f8a008e?auto=format&fit=crop&w=300&q=80" alt="Best Seller 1" />
+                <br>Product 1<br>
+                <img src="https://images.unsplash.com/photo-1532634726-8b9fb998a7d4?auto=format&fit=crop&w=300&q=80" alt="Best Seller 2" />
+                <br>Product 2<br>
+                <img src="https://images.unsplash.com/photo-1541872703-05a3a262c91e?auto=format&fit=crop&w=300&q=80" alt="Best Seller 3" />
+                <br>Product 3`,
+                buttons: ["Holiday Deals", "Best Sellers", "All Products", "Go to Summary"]
+            },
+            "All Products": {
+                bot: `
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=300&q=80" alt="Product 1 Gift Box" />
+                <br>Product #1<br>
+                <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=300&q=80" alt="Product 2 Gift Box" />
+                <br>Product #2<br>
+                <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=300&q=80" alt="Product 3 Gift Box" />
+                <br>Product #3`,
+                buttons: ["Holiday Deals", "Best Sellers", "All Products", "Go to Summary"]
+            },
+            "FAQ": {
+                bot: "I can help you with the following topics. If you cannot find your topic on the list just leave our team a message. 😊",
+                buttons: ["My Orders", "Refunds", "Holiday Deals", "Best Sellers", "All Products", "Send Message"]
+            },
+            "My Orders": {
+                bot: "<-- Here you can add more details about your customers' orders. --> 🤖 Where would you like me to take you?",
+                buttons: ["Holiday Deals", "Best Sellers", "All Products", "FAQ", "Send Message"]
+            },
+            "Refunds": {
+                bot: "Here you can add more information about your refund policy. 🤖 Where would you like me to take you?",
+                buttons: ["Holiday Deals", "Best Sellers", "All Products", "FAQ", "Send Message"]
+            },
+            "Send Message": {
+                bot: "The easiest way to contact our support team is to use my contact form to send them an email. To do so I need a few details from you. Let's start! What is your name?",
+                buttons: []
+            },
+            "Go to Summary": {
+                bot: "Go to Summary is a great choice. Would you like to see more products?",
+                buttons: ["Holiday Deals", "Best Sellers", "All Products", "Go to Summary"]
+            }
+        };
+
+        const messagesDiv = document.getElementById("messages");
+        const buttonsDiv = document.getElementById("buttons");
+
+        function addMessage(text, sender) {
+            const msg = document.createElement("div");
+            msg.className = `message ${sender}`;
+            msg.innerHTML = text;
+            messagesDiv.appendChild(msg);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function showFlow(flowName) {
+            const flow = flows[flowName];
+            addMessage(flow.bot, "bot");
+            buttonsDiv.innerHTML = "";
+            flow.buttons.forEach(btn => {
+                const button = document.createElement("button");
+                button.innerText = btn;
+                button.onclick = () => {
+                    addMessage(btn, "user");
+                    showFlow(btn);
+                };
+                buttonsDiv.appendChild(button);
+            });
+        }
+
+        showFlow("start");
+    </script>
+</body>
+</html>
